@@ -1,5 +1,6 @@
 import express from "express";
 
+import "./common/db/index.js";
 import { errorHandler } from "./common/middleware/error-handler.js";
 
 import DiscoveryRoutes from "./module/discovery/discovery-routes.js";
