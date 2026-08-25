@@ -8,6 +8,8 @@ const envSchema = z.object({
     .default(8080),
   NODE_ENV: z.string(),
   DATABASE_URL: z.string().startsWith("postgres"),
+  APP_URL: z.string(),
+  KEY_ID: z.string(),
 });
 
 function createEnv(env: NodeJS.ProcessEnv) {

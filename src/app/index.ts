@@ -1,5 +1,9 @@
 import express from "express";
 
+import { errorHandler } from "./common/middleware/error-handler.js";
+
+import DiscoveryRoutes from "./module/discovery/discovery-routes.js";
+
 export function createApplication(): express.Application {
   const app: express.Application = express();
 
@@ -22,6 +26,12 @@ export function createApplication(): express.Application {
       healthy: true,
     });
   });
+
+  //* services routes
+  app.use("/.well-known", DiscoveryRoutes);
+
+  //* middlewares
+  app.use(errorHandler);
 
   return app;
 }
