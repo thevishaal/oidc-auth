@@ -7,6 +7,7 @@ import { errorHandler } from "./common/middleware/error-handler.js";
 
 import DiscoveryRoutes from "./module/discovery/discovery-routes.js";
 import AuthRoutes from "./module/auth/auth-routes.js";
+import ClientRoutes from "./module/client/client-routes.js";
 
 export function createApplication(): express.Application {
   const app: express.Application = express();
@@ -36,6 +37,7 @@ export function createApplication(): express.Application {
   //* services routes
   app.use("/.well-known", DiscoveryRoutes);
   app.use("/auth", AuthRoutes);
+  app.use("/clients", ClientRoutes);
 
   //* middlewares
   app.use(errorHandler);
